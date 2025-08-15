@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class="w-full h-full h-screen bg-zinc-900 text-white p-10">
+      <div class="flex justify-end w-full">
+        <a
+          href="/logout"
+          class="bg-red-500 text-sm rounded hover:text-white-700 mb-5 px-3 py-2 inline-block"
+          >Logout</a
+        >
+      </div>
+
+     
+      <h5 class="mb-5">You can edit a Post.</h5>
+      <form action="/update/<%= post._id %>" method="post">
+        <textarea
+          placeholder="What,s on your mind ?"
+          class="p-3 outline-none resize-none bg-transparent border-2 border-zinc-800 rounded-md"
+          name="content"
+        ><%= post.content %></textarea>
+        <input
+          class="px-3 py-2 bg-yellow-500 block rounded-md mt-2 w-40 text-sm text-black"
+          type="submit"
+          value="Update"
+        />
+      </form>
+      
+    </div>
+  </body>
+</html>
